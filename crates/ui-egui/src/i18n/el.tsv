@@ -5220,3 +5220,7 @@ effect	Points	Σημεία
 	Plaster	Γύψος
 	Note Paper…	Χαρτί σημειώσεων…
 	Note Paper	Χαρτί σημειώσεων
+@msg	scripts can't run scripts	τα σενάρια δεν μπορούν να εκτελούν σενάρια
+@msg	a script may run at most 100,000 commands	ένα σενάριο μπορεί να εκτελέσει έως 100.000 εντολές
+@msg	the script stopped on an internal error	το σενάριο σταμάτησε λόγω εσωτερικού σφάλματος
+	Run Script	Εκτέλεση σεναρίου

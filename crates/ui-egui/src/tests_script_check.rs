@@ -46,7 +46,7 @@ fn file_scripts_holds_check_script_above_other_script() {
     let (_, file) = tree.iter().find(|(t, _)| *t == "File").unwrap();
     let scripts = file.iter().find_map(|i| if let menus::Item::Sub("Scripts", items) = i { Some(items) } else { None }).unwrap();
     assert!(
-        matches!(scripts.as_slice(), [menus::Item::Cmd("Check Script…", "ui.checkScript", _), menus::Item::Todo("Other Script…", _)]),
+        matches!(scripts.as_slice(), [menus::Item::Cmd("Check Script…", "ui.checkScript", _), menus::Item::Cmd("Other Script…", "ui.runScript", _)]),
         "{scripts:?}"
     );
 }
@@ -197,4 +197,41 @@ fn every_id_a_report_holds_has_a_label() {
     for code in PROBLEMS {
         assert!(problem_label(code).is_some(), "{code}");
     }
+}
+
+#[test]
+fn other_script_runs_a_picked_script_as_one_undo_step() {
+    let mut app = app();
+    app.run("file.new", json!({"width": 200, "height": 200})).unwrap();
+    let dir = std::env::temp_dir().join(format!("vc-run-script-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("grid.js");
+    std::fs::write(
+        &path,
+        "for (var i = 0; i < 4; i++) app.run('shape.ellipse', {x: i * 20, y: 0, width: 10, height: 10});\nconsole.log('four circles');",
+    )
+    .unwrap();
+    let path = path.to_string_lossy().into_owned();
+    let asked = std::rc::Rc::new(std::cell::RefCell::new(vec![]));
+    let seen = asked.clone();
+    let picked = path.clone();
+    app.services.pick_open = Some(Box::new(move |pick: &crate::FilePick| {
+        seen.borrow_mut().push(pick.filters.clone());
+        Some(picked.clone())
+    }));
+    let nodes = |app: &crate::VectorcraftApp| app.session.doc().unwrap().doc.node_count();
+    let before = nodes(&app);
+    let r = menus::run_ui_command(&mut app, "ui.runScript", &json!({})).unwrap().unwrap();
+    assert_eq!(asked.borrow().as_slice(), [vec![("JavaScript", &["js"][..])]]);
+    assert_eq!(r["commands"], 4);
+    assert_eq!(nodes(&app), before + 4);
+    assert_eq!(app.ui.status, "four circles");
+    app.run("edit.undo", json!({})).unwrap();
+    assert_eq!(nodes(&app), before, "one undo step");
+    // a failing script changes nothing and reports its error
+    std::fs::write(&path, "app.run('shape.ellipse', {x: 0, y: 0, width: 5, height: 5}); throw new Error('stop here');").unwrap();
+    let e = menus::run_ui_command(&mut app, "ui.runScript", &json!({ "path": path })).unwrap().unwrap_err();
+    assert!(e.contains("stop here"), "{e}");
+    assert_eq!(nodes(&app), before);
+    let _ = std::fs::remove_dir_all(dir);
 }

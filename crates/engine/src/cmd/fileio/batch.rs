@@ -100,7 +100,7 @@ fn run_steps(s: &mut Session, label: &str, artboard: Option<u64>, cmds: &mut [Va
 /// history, file, format and saved state again (#1697: undoing the batch's interaction alone left
 /// a Save As step's new file and an Undo step's history in place). Files the steps wrote stay
 /// written. Lock Guides stays as the steps left it, and while it is on the guides are deselected.
-fn roll_back(s: &mut Session, start: Vec<DocState>, stash: &[DocState]) {
+pub(crate) fn roll_back(s: &mut Session, start: Vec<DocState>, stash: &[DocState]) {
     let open = std::mem::take(&mut s.docs);
     s.docs = start;
     for st in &mut s.docs {

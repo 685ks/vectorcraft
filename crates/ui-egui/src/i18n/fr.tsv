@@ -5267,3 +5267,7 @@ theme	Appearance	Apparence
 	Plaster	Plâtre
 	Note Paper…	Papier gaufré…
 	Note Paper	Papier gaufré
+@msg	scripts can't run scripts	les scripts ne peuvent pas exécuter de scripts
+@msg	a script may run at most 100,000 commands	un script peut exécuter au plus 100 000 commandes
+@msg	the script stopped on an internal error	le script s'est arrêté sur une erreur interne
+	Run Script	Exécuter un script

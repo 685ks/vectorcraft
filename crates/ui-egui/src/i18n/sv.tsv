@@ -5224,3 +5224,7 @@ theme	Appearance	Utseende
 	Plaster	Gips
 	Note Paper…	Anteckningspapper…
 	Note Paper	Anteckningspapper
+@msg	scripts can't run scripts	skript kan inte köra skript
+@msg	a script may run at most 100,000 commands	ett skript får köra högst 100 000 kommandon
+@msg	the script stopped on an internal error	skriptet stoppades av ett internt fel
+	Run Script	Kör skript

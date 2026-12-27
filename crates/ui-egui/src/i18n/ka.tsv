@@ -5175,3 +5175,7 @@ imageTrace	Outline	კონტური
 	Plaster	თაბაშირი
 	Note Paper…	ჩანაწერების ქაღალდი…
 	Note Paper	ჩანაწერების ქაღალდი
+@msg	scripts can't run scripts	სკრიპტებს არ შეუძლიათ სკრიპტების გაშვება
+@msg	a script may run at most 100,000 commands	სკრიპტს შეუძლია მაქსიმუმ 100 000 ბრძანების შესრულება
+@msg	the script stopped on an internal error	სკრიპტი შეჩერდა შიდა შეცდომის გამო
+	Run Script	სკრიპტის გაშვება
