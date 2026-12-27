@@ -4862,3 +4862,7 @@ theme	Appearance	Giao diện
 	Plaster	Thạch cao
 	Note Paper…	Giấy ghi chú…
 	Note Paper	Giấy ghi chú
+@msg	scripts can't run scripts	tập lệnh không thể chạy tập lệnh khác
+@msg	a script may run at most 100,000 commands	một tập lệnh chỉ được chạy tối đa 100.000 lệnh
+@msg	the script stopped on an internal error	tập lệnh đã dừng do lỗi nội bộ
+	Run Script	Chạy tập lệnh

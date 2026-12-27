@@ -4900,3 +4900,7 @@ lighting	Light	光源
 	Plaster	塑膠效果
 	Note Paper…	便條紙…
 	Note Paper	便條紙
+@msg	scripts can't run scripts	指令碼無法執行指令碼
+@msg	a script may run at most 100,000 commands	一個指令碼最多可執行 100,000 個命令
+@msg	the script stopped on an internal error	指令碼因內部錯誤而停止
+	Run Script	執行指令碼

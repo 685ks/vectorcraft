@@ -5299,3 +5299,7 @@ swatch	Bright Violet	Kirkas violetti
 	Plaster	Kipsi
 	Note Paper…	Kirjepaperi…
 	Note Paper	Kirjepaperi
+@msg	scripts can't run scripts	skriptit eivät voi suorittaa skriptejä
+@msg	a script may run at most 100,000 commands	skripti voi suorittaa enintään 100 000 komentoa
+@msg	the script stopped on an internal error	skripti pysähtyi sisäiseen virheeseen
+	Run Script	Suorita skripti

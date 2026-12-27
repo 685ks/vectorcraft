@@ -895,6 +895,12 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "{path?: a .wasm file} install a WebAssembly plug-in (plugin.install); without a path pick one (the web opens the browser's file picker; File › Open of a .wasm installs it too)",
     ),
     (
+        "ui.runScript",
+        "Other Script…",
+        "Cmd+F12",
+        "{path?: a .js file} run a VectorCraft script (script.run: JavaScript over the commands, one undo step) and show its output in the status bar; without a path pick a .js file",
+    ),
+    (
         "ui.checkScript",
         "Check Script…",
         "",
@@ -1696,6 +1702,7 @@ pub fn run_ui_command(app: &mut VectorcraftApp, id: &str, p: &Value) -> Option<R
         "plugin.dialog" => crate::dialogs::plugin::open(app, p),
         "ui.installPlugin" => io::install_plugin(app, s("path")),
         "ui.checkScript" => crate::dialogs::script_check::command(app, p),
+        "ui.runScript" => run_script(app, p),
         "ui.perspectiveGridDialog" => crate::dialogs::perspective_grid::open(app),
         "ui.perspectivePresetsDialog" => {
             crate::dialogs::perspective_presets::open(app, s("selected").as_deref());
@@ -1712,6 +1719,28 @@ pub fn run_ui_command(app: &mut VectorcraftApp, id: &str, p: &Value) -> Option<R
         _ => return None,
     };
     Some(r)
+}
+
+/// `ui.runScript`: run the `.js` file at `path` (or one picked) with `script.run`; its output (or
+/// the value it ended with) goes to the status bar. A failing script's error is the command's.
+fn run_script(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    let path = match p.get("path").and_then(Value::as_str) {
+        Some(path) => path.to_string(),
+        None => {
+            let pick = crate::FilePick { filters: vec![("JavaScript", vectorcraft_engine::cmd::script_run::EXTS)], ..Default::default() };
+            crate::picks::open(app, &pick).ok_or("cancelled")?
+        }
+    };
+    let r = app.run("script.run", json!({ "path": path }))?;
+    let output: Vec<&str> = r["output"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
+    let shown = match (output.last(), &r["result"]) {
+        (Some(last), _) => (*last).to_string(),
+        (None, Value::Null) => String::new(),
+        (None, Value::String(s)) => s.clone(),
+        (None, v) => v.to_string(),
+    };
+    app.status(shown.chars().take(200).collect::<String>());
+    Ok(r)
 }
 
 /// `view.goToArtboard`: make artboard `index` (a number, or first / previous / next / last from
@@ -2406,7 +2435,7 @@ pub fn menu_tree_named(english_names: bool) -> Vec<(&'static str, Vec<Item>)> {
                 c("Export Selection…", "file.exportSelection"),
                 Sep,
                 c("Package…", "ui.packageDialog"),
-                sub("Scripts", vec![c("Check Script…", "ui.checkScript"), todos("Other Script…", "Cmd+F12")]),
+                sub("Scripts", vec![c("Check Script…", "ui.checkScript"), c("Other Script…", "ui.runScript")]),
                 Sep,
                 c("Document Setup…", "file.documentSetup"),
                 sub(

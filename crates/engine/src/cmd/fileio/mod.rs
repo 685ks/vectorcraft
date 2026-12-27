@@ -23,7 +23,7 @@
 
 mod action_batch;
 mod affinity;
-mod batch;
+pub(crate) mod batch;
 pub mod dxf;
 pub mod dxfimport;
 mod encode;

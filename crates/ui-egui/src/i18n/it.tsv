@@ -4882,3 +4882,7 @@ lighting	Light	Luce
 	Plaster	Gesso
 	Note Paper…	Carta da lettere…
 	Note Paper	Carta da lettere
+@msg	scripts can't run scripts	gli script non possono eseguire script
+@msg	a script may run at most 100,000 commands	uno script può eseguire al massimo 100.000 comandi
+@msg	the script stopped on an internal error	lo script si è interrotto per un errore interno
+	Run Script	Esegui script

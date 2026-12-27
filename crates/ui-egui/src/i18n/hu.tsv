@@ -5254,3 +5254,7 @@ imageTrace	Outline	Körvonal
 	Plaster	Gipsz
 	Note Paper…	Jegyzetpapír…
 	Note Paper	Jegyzetpapír
+@msg	scripts can't run scripts	szkriptek nem futtathatnak szkripteket
+@msg	a script may run at most 100,000 commands	egy szkript legfeljebb 100 000 parancsot futtathat
+@msg	the script stopped on an internal error	a szkript belső hiba miatt leállt
+	Run Script	Szkript futtatása

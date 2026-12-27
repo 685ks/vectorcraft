@@ -5210,3 +5210,7 @@ mark-style	Japanese	Japonesas
 	Plaster	Yeso
 	Note Paper…	Papel con relieve…
 	Note Paper	Papel con relieve
+@msg	scripts can't run scripts	los scripts no pueden ejecutar scripts
+@msg	a script may run at most 100,000 commands	un script puede ejecutar como máximo 100.000 comandos
+@msg	the script stopped on an internal error	el script se detuvo por un error interno
+	Run Script	Ejecutar script

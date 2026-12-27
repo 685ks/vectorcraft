@@ -5105,3 +5105,7 @@ lighting	Light	光源
 	Plaster	塑料效果
 	Note Paper…	便条纸…
 	Note Paper	便条纸
+@msg	scripts can't run scripts	脚本不能运行脚本
+@msg	a script may run at most 100,000 commands	一个脚本最多可运行 100,000 条命令
+@msg	the script stopped on an internal error	脚本因内部错误而停止
+	Run Script	运行脚本

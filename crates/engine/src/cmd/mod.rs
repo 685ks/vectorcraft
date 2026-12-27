@@ -69,6 +69,7 @@ pub mod printtiling;
 pub mod rasterfx;
 mod recolor;
 pub mod recovery;
+pub mod script_run;
 pub mod scripts;
 mod select;
 pub(crate) mod shaper;
@@ -294,6 +295,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
         v.extend(printtiling::specs());
         v.extend(plugin::specs());
         v.extend(scripts::specs());
+        v.extend(script_run::specs());
         v.extend(cut::specs());
         v.extend(halftone::specs());
         v.extend(perspgrid::specs());
