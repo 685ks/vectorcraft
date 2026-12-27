@@ -4922,3 +4922,7 @@ lighting	Light	ライト
 	Plaster	石膏
 	Note Paper…	ノート用紙…
 	Note Paper	ノート用紙
+@msg	scripts can't run scripts	スクリプトからスクリプトは実行できません
+@msg	a script may run at most 100,000 commands	スクリプトが実行できるコマンドは 100,000 個までです
+@msg	the script stopped on an internal error	内部エラーのためスクリプトが停止しました
+	Run Script	スクリプトを実行

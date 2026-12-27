@@ -5268,3 +5268,7 @@ mark-style	Japanese	Japonské
 	Plaster	Sádra
 	Note Paper…	Dopisní papír…
 	Note Paper	Dopisní papír
+@msg	scripts can't run scripts	skripty nemohou spouštět skripty
+@msg	a script may run at most 100,000 commands	skript smí spustit nejvýše 100 000 příkazů
+@msg	the script stopped on an internal error	skript se zastavil kvůli vnitřní chybě
+	Run Script	Spustit skript

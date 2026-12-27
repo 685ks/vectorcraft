@@ -5120,3 +5120,7 @@ mark-style	Japanese	Japońskie
 	Plaster	Gips
 	Note Paper…	Papier listowy…
 	Note Paper	Papier listowy
+@msg	scripts can't run scripts	skrypty nie mogą uruchamiać skryptów
+@msg	a script may run at most 100,000 commands	skrypt może wykonać najwyżej 100 000 poleceń
+@msg	the script stopped on an internal error	skrypt zatrzymał się z powodu błędu wewnętrznego
+	Run Script	Uruchom skrypt

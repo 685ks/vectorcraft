@@ -4849,3 +4849,7 @@ effect	Soft	Weich
 	Plaster	Gipsabdruck
 	Note Paper…	Prägepapier…
 	Note Paper	Prägepapier
+@msg	scripts can't run scripts	Skripte können keine Skripte ausführen
+@msg	a script may run at most 100,000 commands	ein Skript darf höchstens 100.000 Befehle ausführen
+@msg	the script stopped on an internal error	das Skript wurde wegen eines internen Fehlers angehalten
+	Run Script	Skript ausführen

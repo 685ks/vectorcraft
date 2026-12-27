@@ -5185,3 +5185,7 @@ mark-style	Japanese	Japonesas
 	Plaster	Gesso
 	Note Paper…	Papel de carta…
 	Note Paper	Papel de carta
+@msg	scripts can't run scripts	scripts não podem executar scripts
+@msg	a script may run at most 100,000 commands	um script pode executar no máximo 100.000 comandos
+@msg	the script stopped on an internal error	o script parou devido a um erro interno
+	Run Script	Executar script

@@ -4862,3 +4862,7 @@ lighting	Light	Світло
 	Plaster	Гіпс
 	Note Paper…	Поштовий папір…
 	Note Paper	Поштовий папір
+@msg	scripts can't run scripts	скрипти не можуть запускати скрипти
+@msg	a script may run at most 100,000 commands	скрипт може виконати щонайбільше 100 000 команд
+@msg	the script stopped on an internal error	скрипт зупинився через внутрішню помилку
+	Run Script	Виконати скрипт
